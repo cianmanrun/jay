@@ -403,9 +403,8 @@
 <body>
 
 <div class="ca-banner">
-  <span class="ca-label">$JAYNES contract (Solana):</span>
-  <code id="ca-code">htYYkNa1sMEfGsda1pBpbSriB3m3ogkzJcsptk1pump</code>
-  <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('ca-code').textContent);var o=this.textContent;this.textContent='copied';setTimeout(()=>{this.textContent=o},1500);">copy</button>
+  <span class="ca-label">$JNS contract (Solana):</span>
+  <code id="ca-code">TBA</code>
 </div>
 
 
@@ -432,8 +431,6 @@
       </ul>
     </div>
     <div class="wallet">
-      Deployer wallet (renounced)
-      <a class="wallet-link" href="https://solscan.io/account/HKUsXSjTRpf595hNRPYEp63dt9VSAgWPh99YJEFwgnUM" target="_blank" rel="noopener"><code>HKUsXSjTRpf595hNRPYEp63dt9VSAgWPh99YJEFwgnUM</code></a>
       <a href="https://x.com/runjaynes" target="_blank" rel="noopener" class="social-link" aria-label="Twitter">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
@@ -1889,7 +1886,7 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
 <script>
 (function () {
   const CONFIG = {
-    ca: 'htYYkNa1sMEfGsda1pBpbSriB3m3ogkzJcsptk1pump',
+    ca: '',   // previous CA was wrong; left empty until the real one is live (live module stays in mock mode)
     refreshSeconds: 30,
     binCount: 256,
   };
@@ -2229,7 +2226,7 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
     if (!banner) return;
     const short = ca.length > 12 ? `${ca.slice(0, 6)}…${ca.slice(-6)}` : ca;
     banner.innerHTML =
-      `<span class="ca-label">$JAYNES contract (Solana):</span>` +
+      `<span class="ca-label">$JNS contract (Solana):</span>` +
       `<code id="ca-code">${ca}</code>` +
       `<button type="button" onclick="navigator.clipboard.writeText('${ca}');var o=this.textContent;this.textContent='copied';setTimeout(()=>{this.textContent=o},1500);">copy</button>`;
   }
