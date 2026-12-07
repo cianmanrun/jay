@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>QModel | Bayesian pricing and post-quantum quote research</title>
 <meta name="description" content="Explore Bayesian estimates of Solana market prices and a proposal for authenticating historical forecasts with post-quantum signatures.">
-<link rel="icon" type="image/png" href="qmodel-icon.png" />
-<link rel="apple-touch-icon" href="qmodel-touch.png" />
+<link rel="icon" type="image/png" href="qmodel-icon.png?v=8c75638e94" />
+<link rel="apple-touch-icon" href="qmodel-touch.png?v=8c75638e94" />
 <style>
   :root {
     --bg: #16140f;
@@ -21,9 +21,9 @@
     --success-bg: rgba(93,202,165,0.12);
     --danger: #f09595;
     --danger-bg: rgba(240,149,149,0.12);
-    --info-bg: rgba(193,101,76,0.08);
-    --info-border: rgba(193,101,76,0.3);
-    --info-text: #df927b;
+    --info-bg: rgba(240,199,117,0.08);
+    --info-border: rgba(240,199,117,0.3);
+    --info-text: #e8c478;
     --accent: #ededea;
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -368,7 +368,7 @@
   }
   pre.code .c { color: var(--text-3); font-style: italic; }
   pre.code .k { color: var(--info-text); }
-  pre.code .s { color: #db9a85; }
+  pre.code .s { color: #c9b89a; }
 
   .surprise-row {
     display: grid;
@@ -412,7 +412,7 @@
 <div class="layout">
 
   <aside class="sidebar">
-    <a class="logo" data-nav="index"><img src="qmodel.jpg" alt="" class="logo-img" />QModel</a>
+    <a class="logo" data-nav="index"><img src="qmodel.jpg?v=8c75638e94" alt="" class="logo-img" />QModel</a>
     <div class="nav-section">
       <h4>Main</h4>
       <ul>
@@ -644,7 +644,7 @@
           if (window.__qmodelMindRendered) return;
           window.__qmodelMindRendered = true;
 
-          const C_LINE = '#df927b', C_LINE2 = '#a8a69e', C_BG = '#26241e', C_GRID = 'rgba(255,255,255,0.06)', C_TXT = '#6c6a64', C_OK = '#5dcaa5', C_WARN = '#df927b', C_BAD = '#f09595';
+          const C_LINE = '#e8c478', C_LINE2 = '#a8a69e', C_BG = '#26241e', C_GRID = 'rgba(255,255,255,0.06)', C_TXT = '#6c6a64', C_OK = '#5dcaa5', C_WARN = '#e8c478', C_BAD = '#f09595';
 
           // deterministic PRNG so mock charts look identical across refreshes
           let _s = 42; const rng = () => { _s = (_s * 9301 + 49297) % 233280; return _s / 233280; };
@@ -936,7 +936,7 @@
           if (window.__qmodelSelfCorrectRendered) return;
           window.__qmodelSelfCorrectRendered = true;
 
-          const C_LINE = '#df927b', C_LINE2 = '#a8a69e', C_BG = '#26241e',
+          const C_LINE = '#e8c478', C_LINE2 = '#a8a69e', C_BG = '#26241e',
                 C_GRID = 'rgba(255,255,255,0.06)', C_TXT = '#6c6a64',
                 C_OK = '#5dcaa5', C_BAD = '#f09595';
 
@@ -1004,9 +1004,9 @@
             for (let i = 0; i < N; i++) {
               const x = ML + i * cellW;
               const a = Math.pow(dev[i] / max, 0.7);
-              const r = Math.round(223 - 95 * (1 - a));
-              const g = Math.round(146 - 83 * (1 - a));
-              const b = Math.round(123 - 77 * (1 - a));
+              const r = Math.round(232 - 80 * (1 - a));
+              const g = Math.round(196 - 30 * (1 - a));
+              const b = Math.round(120 - 80 * (1 - a));
               cells += `<rect x="${x.toFixed(2)}" y="${top}" width="${cellW.toFixed(2)}" height="${(bot - top).toFixed(2)}" fill="rgb(${r},${g},${b})" opacity="${(0.15 + 0.85 * a).toFixed(2)}"/>`;
             }
             // legend axis
@@ -1112,9 +1112,9 @@
           <svg viewBox="0 0 720 200" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 200px;">
             <line x1="30" y1="100" x2="690" y2="100" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
             <g font-family="ui-monospace,monospace" text-anchor="middle">
-              <!-- 1763 — below — terracotta (publication) -->
-              <circle cx="30" cy="100" r="5" fill="#df927b"/>
-              <text x="30" y="118" fill="#df927b" font-size="11">1763</text>
+              <!-- 1763 — below — gold (publication) -->
+              <circle cx="30" cy="100" r="5" fill="#e8c478"/>
+              <text x="30" y="118" fill="#e8c478" font-size="11">1763</text>
               <text x="30" y="134" fill="#a8a69e" font-size="9.5">bayes published</text>
               <text x="30" y="146" fill="#6c6a64" font-size="9">(he died 1761)</text>
 
@@ -1135,9 +1135,9 @@
               <text x="517" y="70" fill="#a8a69e" font-size="9.5">maxent</text>
               <text x="517" y="86" fill="#a8a69e" font-size="11">1957</text>
 
-              <!-- 2003 — below — terracotta (publication) -->
-              <circle cx="632" cy="100" r="5" fill="#df927b"/>
-              <text x="632" y="118" fill="#df927b" font-size="11">2003</text>
+              <!-- 2003 — below — gold (publication) -->
+              <circle cx="632" cy="100" r="5" fill="#e8c478"/>
+              <text x="632" y="118" fill="#e8c478" font-size="11">2003</text>
               <text x="632" y="134" fill="#a8a69e" font-size="9.5">Jaynes' book out</text>
               <text x="632" y="146" fill="#6c6a64" font-size="9">(he died 1998)</text>
 
@@ -1605,7 +1605,7 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
 
   // overview hero charts
   (function () {
-    const C_LINE = '#df927b', C_LINE2 = '#a8a69e', C_BG = '#26241e',
+    const C_LINE = '#e8c478', C_LINE2 = '#a8a69e', C_BG = '#26241e',
           C_GRID = 'rgba(255,255,255,0.06)', C_TXT = '#a8a69e', C_OK = '#5dcaa5';
 
     // deterministic PRNG so mock charts look identical across refreshes
@@ -1941,14 +1941,14 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
 
   // ---- shared style constants ----
   const STYLE = {
-    C_LINE:  '#df927b',
+    C_LINE:  '#e8c478',
     C_LINE2: '#a8a69e',
     C_BG:    '#26241e',
     C_GRID:  'rgba(255,255,255,0.06)',
     C_TXT:   '#a8a69e',
     C_OK:    '#5dcaa5',
     C_BAD:   '#f09595',
-    C_WARN:  '#df927b',
+    C_WARN:  '#e8c478',
   };
 
   // ---- live render: hero MAP vs market ----
@@ -2369,9 +2369,9 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
       for (let i = 0; i < N; i++) {
         const x = ML + i * cellW;
         const a = Math.pow(dev[i] / max, 0.7);
-        const r = Math.round(223 - 95 * (1 - a));
-        const g = Math.round(146 - 83 * (1 - a));
-        const b = Math.round(123 - 77 * (1 - a));
+        const r = Math.round(232 - 80 * (1 - a));
+        const g = Math.round(196 - 30 * (1 - a));
+        const b = Math.round(120 - 80 * (1 - a));
         cells += `<rect x="${x.toFixed(2)}" y="${top}" width="${cellW.toFixed(2)}" height="${(bot - top).toFixed(2)}" fill="rgb(${r},${g},${b})" opacity="${(0.15 + 0.85 * a).toFixed(2)}"/>`;
       }
       const xL = `<text x="${ML}" y="${H - 18}" fill="${S.C_TXT}" font-family="ui-monospace,monospace" font-size="10">${inf.bins.lo.toExponential(2)}</text>`;
