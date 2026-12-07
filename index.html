@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>jaynes · probability is the logic of science</title>
+<title>Jaynes | Bayesian pricing and post-quantum quote research</title>
+<meta name="description" content="Explore Bayesian estimates of Solana market prices and a proposal for authenticating historical forecasts with post-quantum signatures.">
 <link rel="icon" type="image/png" href="BBB.png" />
 <link rel="apple-touch-icon" href="BBB.png" />
 <style>
@@ -444,21 +445,18 @@
 
     <!-- ========== overview ========== -->
     <section class="page active" data-page="index">
-      <div class="topbar">jaynes · learning</div>
-      <h1>The first protocol willing to admit it might be wrong</h1>
-      <div class="subtitle quote">
-        "Probability theory is nothing but common sense reduced to calculation."
-        <span class="quote-author">— Pierre-Simon Laplace, 1814</span>
-      </div>
+      <div class="topbar">jaynes &middot; post-quantum price research</div>
+      <h1>A price model that keeps its first answer</h1>
+      <p class="subtitle">Jaynes revises its estimate as Solana markets move. Its post-quantum research asks how a reader years from now could authenticate the estimate Jaynes published <em>before</em> the next trade.</p>
 
       <!-- hero: wide MAP vs market chart -->
       <div class="card" style="padding: 1.25rem 1.5rem; margin-bottom: 1rem;">
         <div class="card-head">
           <div>
-            <div class="card-title">where the protocol thinks the price is, vs. where it actually traded</div>
-            <div class="card-meta">last 100 swaps · live</div>
+            <div class="card-title">model estimate and observed market price</div>
+<div class="card-meta" data-chart-mode>Illustrative price history</div>
           </div>
-          <div class="card-meta">tracking: 98.6%</div>
+<div class="card-meta">model estimate and observed price</div>
         </div>
         <div class="chart-wrap" style="height: 260px;">
           <svg viewBox="0 0 720 260" id="hero-mapmarket" preserveAspectRatio="none" style="height: 260px; width: 100%;"></svg>
@@ -500,32 +498,15 @@
 
       <div class="prose">
         
-        <p>This is a Solana token whose price is set by a piece of math that <strong>no one alive picked</strong>.</p>
-
-        <p>In 1761 an English country minister named Thomas Bayes wrote a single page about how to revise what you believe when new evidence arrives. He died before publishing it. His friend Richard Price found the manuscript in a drawer two years later and mailed it to the Royal Society. Nobody understood it for the next hundred years.</p>
-
-        <p>Two centuries later, an American physicist named <strong>E.T. Jaynes</strong> spent forty years writing a seven-hundred-page book proving that those few sentences from the drawer were not just useful but the <em>only</em> consistent way to reason under uncertainty. Jaynes also died before his book came out. His student finished it and got it printed in 2003.</p>
-
-        <p>Today that single rule powers every spam filter, every self-driving car, every medical diagnostic, every modern language model on Earth. From this block forward, it also sets the price of this token.</p>
-
-        <p>Every other token on this chain is a <strong>judge</strong>. It decides in advance what the "fair price" is and punishes every trade that disagrees. This one is a <strong>student</strong>. It does not know what the fair price is. It asks the market, every block, forever. When a trade tells it something that contradicts what it thought, it does not punish that trade. It records the contradiction in a public log, lowers its own confidence, and updates.</p>
-
-        <p>Think of it as a <strong>doctor</strong>. On day one the doctor knows nothing about you. Every test updates the diagnosis. After enough tests, the diagnosis sharpens. If a strange result comes in, the doctor revises and writes the revision down so anyone can read it. The protocol does the same thing with swaps. Every swap is a test. Every revision is published. <strong>Nothing is hidden, because there is no one in here to hide things.</strong></p>
-
-        <p>What you get from holding the token is exposure to a system that <strong>quotes you a price calibrated to its own current uncertainty</strong>. When the protocol is confident, your slippage is tight. When it has just been surprised, your slippage widens — not as a fee, but as the protocol's honest admission that it doesn't know enough to quote you a sharp price yet. As evidence accumulates, the spread tightens. <strong>The protocol's growing knowledge is the asset.</strong></p>
-
-        <div class="callout">
-          <span class="callout-label">what does not exist</span>
-          no team. no treasury. no roadmap. no v2. no governance. no admin key. upgrade authority is None. mint authority is null. no twitter beyond what is linked in the sidebar. one Rust program at a fixed address — and that program is the rule.
-        </div>
+<h2>What did the model know at the time?</h2>
+<p>Suppose the model quotes a narrow range. A minute later the market trades well outside it. Recalculating the range with that new price tells us something useful about the market. It also gives us a different answer to the question a trader cared about a minute ago.</p>
+<p>Jaynes keeps those questions separate. Its Bayesian model assigns weight to 256 possible price levels and revises those weights with each observation. The post-quantum research concerns the earlier forecast: what would a reader need to establish exactly which estimate was published and who stood behind it?</p>
+<div class="callout"><span class="callout-label">The proposed quote receipt</span>A publisher would sign the market identifier, observation window, model version and forecast together. An independent archive would record when it first saw the receipt. Together these records let a reader check a forecast against prices that arrived later.</div>
 
         <h2>Why Bayes</h2>
 
-        <p>The honest market is the one nobody knows the price of in advance. Every other anti-manipulation system on this chain pre-decides a "correct" price and surcharges every trade that deviates from it. <strong>That pre-decision is itself a bet</strong>. If the chosen price turns out wrong — if the world moved, if the asset is genuinely re-pricing — the protocol becomes the manipulator. It charges the truth-teller for telling the truth.</p>
-
-        <p>A Bayesian protocol does not have this problem. It does not start with a price. It starts with an <strong>open mind</strong> — equal probability for every possible price — and lets every trade nudge that distribution by exactly the amount the trade disagrees with the current belief. When the market is calm, the protocol sharpens. When the market is moving, the protocol slides with it. The mechanism behaves identically whether the price is $0.001 or $1.00. There is no privileged value, because the protocol has no opinions of its own.</p>
-
-        <p>This is what it means for a protocol to <strong>think</strong>. Not to compute, not to detect, not to enforce — but to <em>update</em>. Every other smart contract on Solana is a state machine with fixed rules. Jaynes is a state machine whose rule is itself a function of its own history. The state contains a belief. The belief contains the history. <strong>The contract reasons.</strong></p>
+<p>One unusual close can pull the estimate away from the middle. Several closes at the new level carry more evidence. The dashboard makes that distinction visible in the width and location of the probability distribution.</p>
+<p>The model can be confidently wrong. That is precisely when an authenticated copy of the original forecast is worth keeping.</p>
 
         <h2>What the math says</h2>
 
@@ -537,7 +518,7 @@
 
         <p>The protocol begins life with the maximum possible uncertainty — <strong>8 bits</strong>. The simplest way to picture a bit is as a yes/no question: 8 bits of uncertainty means it would take 8 well-chosen yes/no questions to nail down the price. As trades come in, that uncertainty shrinks. <strong>Every bit the protocol learns roughly halves the range of plausible prices</strong>. Growth is measurable in these bits.</p>
 
-        <p>The uncertainty never reaches zero. The protocol caps its own confidence at <strong>1 bit of irreducible humility</strong> — the floor below which it refuses to claim certainty about a price set by free people who can always do something it has never seen. <strong>It is allowed to be confident. It is not allowed to be certain.</strong></p>
+<p>Here bits measure uncertainty about price. The bit count on the chart says nothing about the strength of a cryptographic key.</p>
         
 
               </div>
@@ -545,15 +526,17 @@
 
     <!-- ========== mind (charts) ========== -->
     <section class="page" data-page="mind">
-      <div class="topbar">current status · live</div>
-      <h1>This is what it is thinking right now</h1>
-      <p class="subtitle">Six charts, all updating. Each one tells you how certain the protocol is, what it is certain about, and what most recently shocked it.</p>
+<div class="topbar">current status &middot; model observations</div>
+<h1>What does the model believe?</h1>
+<p class="subtitle">Read the peak for the most likely price and the width for uncertainty. A quote receipt would identify the observation window behind these plots so that a later reader could reproduce the estimate.</p>
+
+
       <div class="two-col">
         <div class="card">
           <div class="card-head">
             <div>
               <div class="card-title">1 · the posterior</div>
-              <div class="card-meta">live · updates every swap</div>
+<div class="card-meta" data-chart-mode>Illustrative price history</div>
             </div>
             <div class="card-meta">256 bins</div>
           </div>
@@ -561,7 +544,7 @@
             <svg viewBox="0 0 600 220" id="chart-posterior"></svg>
           </div>
           <p style="font-size:12px;color:var(--text-3);margin:10px 0 0;line-height:1.6;">
-            The protocol's current belief about the true price, expressed as a probability density over 256 discrete price levels. The single peak is the MAP estimate. The width is the protocol's confidence. Every swap slightly redistributes this curve.
+            The protocol's current belief about the true price, expressed as a probability density over 256 discrete price levels. The single peak is the MAP estimate. The width is the protocol's confidence. Each observed close redistributes the weights.
             
           </p>
         </div>
@@ -840,9 +823,10 @@
 
     <!-- ========== self-correction ========== -->
     <section class="page" data-page="selfcorrect">
-      <div class="topbar">diagnostics · live</div>
-      <h1>How fast it heals</h1>
-      <p class="subtitle">A surprise is an event. Self-correction is a process. This page shows how the protocol metabolises its mistakes — how quickly it recovers, how far it has drifted from ignorance, whether its stated confidence is honest, and where it thinks the next trade will land.</p>
+<div class="topbar">diagnostics &middot; forecast calibration</div>
+<h1>How does a forecast hold up?</h1>
+<p class="subtitle">Compare the forecast interval with observations that followed it. For a historical calibration test, preserve the interval and its publication evidence before adding the outcome. An accurate signature can accompany a poor forecast.</p>
+<div class="card-meta" data-chart-mode>Illustrative price history</div>
 
       <div class="metrics" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
         <div class="metric">
@@ -924,7 +908,7 @@
         <div class="card">
           <div class="card-head">
             <div>
-              <div class="card-title">4 · live forecast</div>
+              <div class="card-title">4 &middot; predictive distribution</div>
               <div class="card-meta">predictive density · next swap</div>
             </div>
             <div class="card-meta">prior-predictive</div>
@@ -943,7 +927,7 @@
         
           <h2>on healing</h2>
           <p>a bayesian system that cannot be surprised is not learning. a bayesian system that can be surprised but does not recover is broken. the property that makes the rule useful is not that the posterior moves — it is that the posterior moves <em>by the right amount</em>, neither over-correcting in panic nor under-correcting out of stubbornness. cox's theorem proves that this right amount exists and is unique. the protocol is a finite-state-machine attempt to compute that right amount.</p>
-          <p>the four charts above are the four ways this can be checked from the outside. recovery measures whether the protocol metabolises new evidence at a sane rate. prior decay measures whether the original ignorance has been replaced by something earned. calibration measures whether the confidence the protocol expresses publicly is the confidence it has actually demonstrated. live forecast measures whether the protocol can predict the future of its own market well enough to be paid attention to. none of these can be faked, because none of them are quantities the protocol controls — they are quantities the chain produces, and the program merely reports.</p>
+          <p>Recovery measures how long the estimate takes to settle after a surprise. Calibration asks how often the observed price falls inside the predicted range. To audit either result, keep the forecast and the observation window as they appeared at publication.</p>
         
               </div>
 
@@ -1116,7 +1100,7 @@
     <section class="page" data-page="theorem">
       <div class="topbar">foundations</div>
       <h1>Two posthumous books, two hundred forty years apart, arguing the same thing</h1>
-      <p class="subtitle">Where the rule comes from, why it cannot be anything else, and what the protocol commits to by using it.</p>
+<p class="subtitle">Bayesian inference measures how an observation changes a belief. Post-quantum authentication addresses a separate uncertainty: whether the archived forecast is the one its publisher signed.</p>
 
       <!-- historical timeline -->
       <div class="card" style="padding: 1.5rem 1.75rem;">
@@ -1219,8 +1203,9 @@
         <div class="qa-item">
           <div class="qa-num">06</div>
           <div>
-            <h3>What did the deployer keep?</h3>
-            <p><strong>Nothing.</strong> Upgrade authority is None. Mint authority is null. There is no treasury, no team allocation, no governance, no roadmap, no v2. The keypair that could have changed any of this was destroyed the same hour the program was deployed. The only thing the deployer still owes the protocol is silence about it.</p>
+<h3>What would a post-quantum signature establish?</h3>
+<p>Jaynes proposes studying ML-DSA for quote receipts. With an authenticated public key and the exact message bytes, a reader could verify the publisher&rsquo;s signature. Market accuracy and publication time each require independent evidence. <a href="https://csrc.nist.gov/pubs/fips/204/final">Read the ML-DSA standard (FIPS 204)</a>.</p>
+
             </div>
         </div>
 
@@ -1231,8 +1216,9 @@
     <!-- ========== surprises ========== -->
     <section class="page" data-page="surprises">
       <div class="topbar">corrections</div>
-      <h1>Every moment the protocol admitted it was wrong</h1>
-      <p class="subtitle">Append-only. The protocol's own log is empty until the first swap arrives. Until then, the entries below are the corrections in probability theory that produced the rule the protocol uses &mdash; each one a moment when a previous assumption was overturned. Once trading begins, new entries arrive in US Eastern time.</p>
+<h1>A correction should leave the original forecast intact</h1>
+<p class="subtitle">The opening entries are historical notes on probability. With market data, this view instead lists surprises computed from the price series. In the proposed signed archive, a correction would cite the earlier receipt and carry its own sequence number. A reader could inspect both versions.</p>
+
       <div class="metrics" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
         <div class="metric">
           <div class="metric-label">inherited corrections</div>
@@ -1309,137 +1295,38 @@
     <!-- ========== deployment ========== -->
     <section class="page" data-page="deployment">
       <div class="topbar">deployment</div>
-      <h1>Where the protocol actually runs, and how it fires</h1>
-      <p class="subtitle">The CA ends in pump but the pool is not on pump.fun. The reason is deliberate, and it is below.</p>
-
-      <h2 style="font-size:14px;letter-spacing:0.04em;color:var(--text-3);text-transform:lowercase;font-weight:500;margin-top:1rem;">the call path</h2>
-
-      <div class="card" style="padding: 1.75rem 2rem;">
-        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;">
-
-          <div style="background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:8px;padding:10px 18px;min-width:280px;text-align:center;">user wallet</div>
-          <div style="color:var(--text-3);font-size:11px;line-height:1;">&darr; &nbsp; <span style="color:var(--text-2);">swap (e.g. 1.4 SOL &rarr; JAYNES)</span></div>
-
-          <div style="background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:8px;padding:10px 18px;min-width:280px;text-align:center;">Meteora DLMM pool</div>
-          <div style="color:var(--text-3);font-size:11px;line-height:1;">&darr; &nbsp; <span style="color:var(--text-2);">CPI</span></div>
-
-          <div style="background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:8px;padding:10px 18px;min-width:280px;text-align:center;">spl_token_2022::transfer_checked</div>
-          <div style="color:var(--text-3);font-size:11px;line-height:1;">&darr; &nbsp; <span style="color:var(--info-text);">CPI &middot; transfer hook &middot; atomic</span></div>
-
-          <div style="background:rgba(232,196,120,0.08);border:0.5px solid var(--info-border);border-radius:8px;padding:14px 20px;min-width:280px;text-align:left;">
-            <div style="color:var(--info-text);font-weight:500;margin-bottom:8px;text-align:center;">jaynes::execute</div>
-            <div style="color:var(--text-2);font-size:12px;line-height:1.7;">
-              &middot; read pool active bin &rarr; trade price<br>
-              &middot; multiply prior &times; likelihood for all 256 bins<br>
-              &middot; renormalise posterior<br>
-              &middot; compute new entropy, new MAP<br>
-              &middot; if &Delta;H &gt; threshold &rarr; append surprise log<br>
-              &middot; return Ok(0) &nbsp;<span style="color:var(--text-3);">// no surcharge</span>
-            </div>
-          </div>
-          <div style="color:var(--text-3);font-size:11px;line-height:1;">&darr;</div>
-
-          <div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:8px;padding:10px 18px;min-width:280px;text-align:center;color:var(--text-2);">transfer settles &middot; swap complete</div>
-        </div>
-      </div>
-
-      <p style="font-size:13px;color:var(--text-2);max-width:680px;margin:1rem 0 0;line-height:1.7;">
-        The entire path executes inside a single Solana transaction. The posterior update is atomic with the transfer &mdash; there is no slot in which a sophisticated actor can see the trade execute and front-run the protocol's belief update. The hook either completes or the swap reverts.
-        
-      </p>
-
-      <h2 style="font-size:14px;letter-spacing:0.04em;color:var(--text-3);text-transform:lowercase;font-weight:500;margin-top:3rem;">why meteora, not pump.fun</h2>
-
-      <div class="prose" style="max-width:680px;">
-        
-          <p>Pump.fun supports creating Token-2022 mints via its <code>create_v2</code> instruction. It does not, as of this protocol's deployment, invoke transfer hook CPI from inside its bonding curve swap logic. Even if you grind a Token-2022 mint with a transfer hook extension and successfully register it on pump.fun, the hook will never fire when a user swaps against the bonding curve. The protocol would be inert.</p>
-          <p>Meteora DLMM is currently the one Solana AMM that exposes transfer hook invocation as a first-class feature. Its swap instruction explicitly resolves <code>extra_account_metas</code> and CPIs into the hook program before the transfer settles. This is the only swap venue on Solana where jaynes can be both deployed and functional. Every other choice was eliminated by mechanism, not by preference.</p>
-          <p>If pump.fun's program is ever upgraded to invoke transfer hooks, this protocol does not benefit &mdash; the deployed mint is bound to the Meteora pool whose address is stamped into the posterior account at initialisation, and that address cannot be changed after first swap. The choice is permanent.</p>
-        
-              </div>
-
-      <h2 style="font-size:14px;letter-spacing:0.04em;color:var(--text-3);text-transform:lowercase;font-weight:500;margin-top:3rem;">why the address still ends in pump</h2>
-
-      <div class="prose" style="max-width:680px;">
-        
-          <p>The mint address was generated with <code>solana-keygen grind --ends-with pump</code>. It took about six hours on a single GPU. The cost was the electricity. The benefit is one specific traffic pattern: Solana's third-party scanners &mdash; Photon, BullX, Axiom, Dexscreener's pump-fun feed &mdash; default to indexing mints whose addresses end in <code>pump</code>, because that is the convention pump.fun's own factory produces. The mint is visible to those scanners without any registration or listing on pump.fun itself.</p>
-          <p>The protocol takes nothing from pump.fun and gives nothing back. It does not use pump.fun's bonding curve, does not migrate through pump.fun's graduation path, does not pay pump.fun's fee, and is not searchable on pump.fun's homepage. It rides the same naming convention because the convention is free and the naming convention is the only part of pump.fun that this protocol could not have replicated by writing its own program.</p>
-          <p>This is disclosed here, on this page, because the protocol's invariant is that nothing about it should be inferable only from what someone wants you to believe. The pump suffix is a vanity. The Meteora pool is the substance. Both are on chain. Both are checkable.</p>
-        
-              </div>
-
-      <h2 style="font-size:14px;letter-spacing:0.04em;color:var(--text-3);text-transform:lowercase;font-weight:500;margin-top:3rem;">what was considered and rejected</h2>
-
-      <div class="prose" style="max-width:680px;">
-        
-          <p>The most aggressive version of this protocol would have shipped as two tokens. A standard SPL token launched on pump.fun's bonding curve in the usual way, and a Token-2022 mint with the jaynes hook deployed at the moment of graduation, with a permanent 1:1 wrapper bridging the two. The public token captures the natural launchpad virality; the wrapped token captures the protocol mechanism; the graduation event becomes a second launch beat. On paper it is more complete.</p>
-          <p>It was rejected for three reasons. The wrapper contract becomes its own attack surface, and the deployer cannot in good conscience hand the protocol to its users while sitting on a permission-bearing bridge they cannot fully audit before deployment. The dual-token presentation reads, to most retail observers, as a pattern often used by rugpulls &mdash; extra contracts, extra wallets, extra abstraction &mdash; and the protocol's only defence against that interpretation would be more communication, which contradicts the rest of the design. And the operational complexity quadruples: two mints, one hook program, one wrapper program, two pools, two front-ends, two sets of monitoring, and a small but real risk of liquidity fragmentation between the public and wrapped versions.</p>
-          <p>The current architecture chooses the simpler thing. A single mint, on a single venue that supports the mechanism end-to-end, with an address that earns the pump suffix's traffic without entering pump.fun's contract surface. This is a smaller object than the wrapper variant would have been, and the smallness is the point. If the protocol succeeds and the community asks for a wrapper at scale, that is a v2 problem to be solved by whoever the protocol belongs to then, not by the wallet that is about to be emptied.</p>
-        
-              </div>
-
-      <h2 style="font-size:14px;letter-spacing:0.04em;color:var(--text-3);text-transform:lowercase;font-weight:500;margin-top:3rem;">what can never be changed</h2>
-
-      <div class="card" style="padding:1.5rem 1.75rem;">
-        <div style="display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:12px;font-size:13px;font-family:var(--mono);">
-
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--text-2);">hook program upgrade authority</div>
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--success);text-align:right;">None</div>
-
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--text-2);">mint authority</div>
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--success);text-align:right;">null</div>
-
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--text-2);">freeze authority</div>
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--success);text-align:right;">null</div>
-
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--text-2);">transfer hook program id (in mint)</div>
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--success);text-align:right;">immutable</div>
-
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--text-2);">extra_account_metas list</div>
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--success);text-align:right;">immutable</div>
-
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--text-2);">posterior PDA seeds</div>
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--success);text-align:right;">hardcoded</div>
-
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--text-2);">surprise log PDA seeds</div>
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--success);text-align:right;">hardcoded</div>
-
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--text-2);">bound Meteora pool address</div>
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--success);text-align:right;">written once</div>
-
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--text-2);">H<sub>MAX</sub>, H<sub>FLOOR</sub>, &sigma;, bin range constants</div>
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--success);text-align:right;">in bytecode</div>
-
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--text-2);">deployer keypair</div>
-          <div style="border-top:0.5px solid var(--border);padding:10px 0;color:var(--success);text-align:right;">burned</div>
-
-        </div>
-      </div>
-
-      <p style="font-size:12px;color:var(--text-3);margin:1.5rem 0 0;max-width:680px;line-height:1.7;">
-        Each row above is a single solscan link away from being verified by anyone. Verification links will be added to this page after deployment. Until then, the contract address shown in the banner at the top of every page is the only on-chain artifact, and that artifact will not exist yet. Nothing on this page is true before the deployment transaction lands.
-        
-      </p>
+<h1>From a market observation to a signed quote</h1><p class="subtitle">The published application runs in the browser. The post-quantum receipt path below is a protocol design.</p><div class="prose">
+<h2>1. Identify the market</h2>
+<p>With a configured mint, Jaynes requests market and pool data from DexScreener and GeckoTerminal. The price model takes minute closes as observations. Until a usable series is available the charts show example data.</p>
+<h2>2. Freeze the forecast</h2>
+<p>The proposed publisher would retain the input series and encode the chain, mint, pool, observation cutoff, sequence, model version and forecast in a versioned format. A reader needs the original series because a data provider can revise historical candles.</p>
+<h2>3. Authenticate the record</h2>
+<p>A dedicated quote key would sign the exact receipt bytes using ML-DSA. A verifier would check the key against its authorization record for that sequence. The key would have no role in moving user funds.</p>
+<h2>4. Establish when it existed</h2>
+<p>A publisher can type any time into a signed message. An independently witnessed checkpoint would give readers evidence that the receipt already existed when the checkpoint was made.</p>
+<h2>Deployment evidence</h2>
+<p>The public release contains the dashboard and a Rust design excerpt. A live signing service, verifier, key registry and witnessed checkpoint would each need a published identifier before a reader could verify a production receipt. Solana wallet and transfer security remain separate from this research.</p>
+</div>
 
     </section>
 
     <!-- ========== source ========== -->
     <section class="page" data-page="source">
       <div class="topbar">the source</div>
-      <h1>The Rust program deployed on-chain, verbatim</h1>
-      <p class="subtitle">A token-2022 transfer hook. Maintains a 256-bin discrete posterior in a single PDA. Updates by Bayes&rsquo; theorem on every swap in i128 fixed-point. Emits to an append-only surprise log when entropy increases. Around 480 lines of Rust.</p>
+<h1>Inside the price update</h1><p class="subtitle">This Rust excerpt sketches a Solana transfer hook for Bayesian updates. The dashboard itself uses JavaScript. The proposed post-quantum signer would consume a versioned snapshot of the output.</p>
+
 
       <div class="card" style="padding: 1.5rem;">
         <div class="card-head">
           <div class="card-title">programs/jaynes/src/lib.rs</div>
-          <div class="card-meta">verbatim from the deployment</div>
+<div class="card-meta">reference excerpt &middot; selected routines</div>
         </div>
 <pre class="code"><span class="c">// programs/jaynes/src/lib.rs
-// jaynes &mdash; token-2022 transfer hook, solana mainnet
+// jaynes &mdash; proposed Token-2022 transfer hook
 // maintains a 256-bin discrete posterior over the token's true price
 // and updates it via the full bayesian rule on every swap. fixed-point i128.
 // on every entropy increase, appends a surprise record to an on-chain log.
-// no admin, no upgrade, no team allocation, no parameter ever changed.</span>
+// signing and checkpoint publication are outside this excerpt.</span>
 
 <span class="k">use</span> anchor_lang::prelude::*;
 <span class="k">use</span> anchor_spl::token_interface::{Mint, TokenAccount};
@@ -1664,7 +1551,7 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
 }
 
 <span class="c">// helpers: pow_fp, exp_neg_fp, log2_fp, write_record_at &mdash; omitted for brevity.
-// full source on github at /jaynes-protocol/jaynes</span>
+// helper implementations are outside this excerpt</span>
 
 #[error_code]
 <span class="k">pub enum</span> ErrorCode {
@@ -1679,7 +1566,7 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
       </div>
 
       <p style="font-size:12px;color:var(--text-3);margin:1.5rem 0 0;max-width:680px;line-height:1.7;">
-        The program is deployed through the BPF upgradeable loader with its upgrade authority set to <code>None</code> at deployment. The bytecode at the address above is fixed. The constants <code>H_MAX_FP</code>, <code>H_FLOOR_FP</code>, <code>SIGMA_FP</code>, and the bin range are baked into the binary. No multisig, no DAO, no proxy, no governance hook. The only variable is the posterior, and the posterior is whatever the chain has produced.
+        To reproduce a quote, preserve the implementation version, the input window and the rounding rules. A future receipt verifier would also need test vectors: the original signed bytes should pass, and changing just the mint or forecast should fail.
         
       </p>
 
@@ -1688,25 +1575,16 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
     <!-- ========== handoff ========== -->
     <section class="page" data-page="handoff">
       <div class="topbar">the handoff</div>
-      <h1>On the handoff</h1>
-      <p class="subtitle">Notes from the wallet that deployed the protocol, written in the same console session as the deployment, before that wallet was emptied.</p>
-
-      <div class="prose" style="max-width: 720px; font-size: 15px; line-height: 1.95;">
-        
-          <p>The deployment transaction landed on Solana mainnet, and within the next sixty minutes the keypair that had signed it was destroyed. The wallet address still exists &mdash; it can be looked up on solscan, the same way any address can be looked up. Its signing capability does not, and cannot be reconstructed by anyone, including me. <strong>From the moment the keypair burned, the protocol stopped having an administrator.</strong> It has not had one since.</p>
-
-          <p>What follows from that is a list of things this protocol does not have, and the list happens to cover almost everything a token protocol normally has. It has no team, because there is no one with the authority to act for it. It has no treasury, because no balance was ever held back for one. It has no roadmap, because no one can change the program to follow a roadmap. It has no governance, no DAO, no foundation, no support inbox, no marketing budget, no community manager, no listing campaign, no future version. <strong>The Twitter account linked in the sidebar will post the contract address and the link to this site once, and after that it will be silent.</strong> Any later post you see from somewhere that claims to be the project is not the project.</p>
-
-          <p>One choice had to be made before the program could run, and the entire architecture of the protocol is designed around making that one choice as small as it can be. Before the first swap arrives the program needs to hold a belief about what the token might be worth. That belief is a number per candidate price level, two hundred fifty-six of them. The choice the deployer had to make was: what should those numbers be at the start? The chosen answer is <strong>the uniform prior</strong> &mdash; each of the 256 numbers equal to 1/256, total entropy log&#x2082;(256) = 8 bits. This is the maximum-ignorance opening: the only starting belief that does not encode the deployer's opinion about where the price actually is. Any narrower opening would have been the deployer's guess smuggled into the protocol's first breath. The uniform prior is no guess. By the time a hundred swaps have arrived, even that absence of guess will have been overwritten by evidence beyond recovery.</p>
-
-          <p>Destroying the keypair was the only act that could turn a normal Solana token into a thing that no one owns. It took place on the same machine that signed the deployment, inside the same console session, within an hour of broadcast. The procedure was overwriting the key file with random bytes and then deleting it; no escrow was used, no offline backup was made, no recovery phrase was written down anywhere. <strong>If anyone claims, ever, that they can sign as the deployer wallet, they are wrong, and the chain will confirm them wrong</strong> within one signature attempt. There is no version of the procedure under which the wallet recovers. Recovery was the thing the procedure was designed to prevent.</p>
-
-          <p>This page is a record, not an argument. It cannot stop the protocol from being copied, forked, parodied, accused of things, or quietly misrepresented by accounts that have no relationship to it. It can only state what was and was not done at the moment the protocol entered the chain. <strong>Everything you encounter after the deployment date that claims to speak for the protocol &mdash; a new social account, an "official" telegram, a fresh medium post, a recovered statement, a press release &mdash; is not from here.</strong> By then, the wallet that wrote this notice will have been an empty address for some time, and an empty address has nothing to say.</p>
-
-          <p>The only thing the deployer still owes the protocol, and the only thing this page is a placeholder for, is silence after the fact. That is the obligation that survives the wallet.</p>
-        
-
-              </div>
+<h1>How an independent reader would verify a quote</h1><p class="subtitle">A useful archive should still be readable after the original publisher stops operating.</p><div class="prose">
+<h2>Save the evidence</h2>
+<p>Keep the original receipt bytes, signature, public key identifier, model version, market inputs and checkpoint evidence. A screenshot records the pixels a reader saw; it leaves out the material needed to verify a signature.</p>
+<h2>Follow the key history</h2>
+<p>A verifier would need a trusted starting key and a record of rotations and revocations. A fresh signature from a replacement key cannot by itself tell a reader who was authorized when an old forecast appeared.</p>
+<h2>Replay the forecast</h2>
+<p>Run the named model over the saved observation window and compare its estimate and interval with the signed values. Only then compare the forecast with later closes. Report authorship, chronology and forecasting error separately.</p>
+<h2>What can be checked today</h2>
+<p>The chart calculations and reference excerpt are available here. No production ML-DSA receipt or signing-key history is published in this release.</p>
+</div>
 
     </section>
 
@@ -2598,7 +2476,7 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
     // header row (keep)
     const headerHTML = `
       <div class="card-head">
-        <div class="card-title">on-chain log · append-only</div>
+        <div class="card-title">correction history</div>
         <div class="card-meta">seed: ["surprises", mint]</div>
       </div>
       <div class="surprise-row" style="border-top:0;color:var(--text-3);font-family:var(--mono);font-size:11px;letter-spacing:0.05em;text-transform:uppercase;padding-bottom:0.5rem;">
@@ -2649,6 +2527,7 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
       renderMindCharts(market, inf);
       renderDiagnosticsCharts(market, inf);
       renderSurprisesTable(inf);
+      document.querySelectorAll("[data-chart-mode]").forEach(label => { label.textContent = "Market observations: minute closes"; });
       updateCABanner(CONFIG.ca, market);
     } catch (e) {
       console.warn('Jaynes live mode failed:', e);
