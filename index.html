@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jaynes | Bayesian pricing and post-quantum quote research</title>
+<title>QModel | Bayesian pricing and post-quantum quote research</title>
 <meta name="description" content="Explore Bayesian estimates of Solana market prices and a proposal for authenticating historical forecasts with post-quantum signatures.">
-<link rel="icon" type="image/png" href="BBB.png" />
-<link rel="apple-touch-icon" href="BBB.png" />
+<link rel="icon" type="image/png" href="qmodel-icon.png" />
+<link rel="apple-touch-icon" href="qmodel-touch.png" />
 <style>
   :root {
     --bg: #16140f;
@@ -21,9 +21,9 @@
     --success-bg: rgba(93,202,165,0.12);
     --danger: #f09595;
     --danger-bg: rgba(240,149,149,0.12);
-    --info-bg: rgba(240,199,117,0.08);
-    --info-border: rgba(240,199,117,0.3);
-    --info-text: #e8c478;
+    --info-bg: rgba(193,101,76,0.08);
+    --info-border: rgba(193,101,76,0.3);
+    --info-text: #df927b;
     --accent: #ededea;
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -368,7 +368,7 @@
   }
   pre.code .c { color: var(--text-3); font-style: italic; }
   pre.code .k { color: var(--info-text); }
-  pre.code .s { color: #c9b89a; }
+  pre.code .s { color: #db9a85; }
 
   .surprise-row {
     display: grid;
@@ -404,7 +404,7 @@
 <body>
 
 <div class="ca-banner">
-  <span class="ca-label">$JNS contract (Solana):</span>
+  <span class="ca-label">$QMODEL contract (Solana):</span>
   <code id="ca-code">TBA</code>
 </div>
 
@@ -412,7 +412,7 @@
 <div class="layout">
 
   <aside class="sidebar">
-    <a class="logo" data-nav="index"><img src="BBB.png" alt="jaynes" class="logo-img" />jaynes</a>
+    <a class="logo" data-nav="index"><img src="qmodel.jpg" alt="" class="logo-img" />QModel</a>
     <div class="nav-section">
       <h4>Main</h4>
       <ul>
@@ -445,9 +445,9 @@
 
     <!-- ========== overview ========== -->
     <section class="page active" data-page="index">
-      <div class="topbar">jaynes &middot; post-quantum price research</div>
+      <div class="topbar">QModel &middot; post-quantum price research</div>
       <h1>A price model that keeps its first answer</h1>
-      <p class="subtitle">Jaynes revises its estimate as Solana markets move. Its post-quantum research asks how a reader years from now could authenticate the estimate Jaynes published <em>before</em> the next trade.</p>
+      <p class="subtitle">QModel revises its estimate as Solana markets move. Its post-quantum research asks how a reader years from now could authenticate the estimate QModel published <em>before</em> the next trade.</p>
 
       <!-- hero: wide MAP vs market chart -->
       <div class="card" style="padding: 1.25rem 1.5rem; margin-bottom: 1rem;">
@@ -500,7 +500,7 @@
         
 <h2>What did the model know at the time?</h2>
 <p>Suppose the model quotes a narrow range. A minute later the market trades well outside it. Recalculating the range with that new price tells us something useful about the market. It also gives us a different answer to the question a trader cared about a minute ago.</p>
-<p>Jaynes keeps those questions separate. Its Bayesian model assigns weight to 256 possible price levels and revises those weights with each observation. The post-quantum research concerns the earlier forecast: what would a reader need to establish exactly which estimate was published and who stood behind it?</p>
+<p>QModel keeps those questions separate. Its Bayesian model assigns weight to 256 possible price levels and revises those weights with each observation. The post-quantum research concerns the earlier forecast: what would a reader need to establish exactly which estimate was published and who stood behind it?</p>
 <div class="callout"><span class="callout-label">The proposed quote receipt</span>A publisher would sign the market identifier, observation window, model version and forecast together. An independent archive would record when it first saw the receipt. Together these records let a reader check a forecast against prices that arrived later.</div>
 
         <h2>Why Bayes</h2>
@@ -641,10 +641,10 @@
 
       <script>
         (function () {
-          if (window.__jaynesMindRendered) return;
-          window.__jaynesMindRendered = true;
+          if (window.__qmodelMindRendered) return;
+          window.__qmodelMindRendered = true;
 
-          const C_LINE = '#e8c478', C_LINE2 = '#a8a69e', C_BG = '#26241e', C_GRID = 'rgba(255,255,255,0.06)', C_TXT = '#6c6a64', C_OK = '#5dcaa5', C_WARN = '#e8c478', C_BAD = '#f09595';
+          const C_LINE = '#df927b', C_LINE2 = '#a8a69e', C_BG = '#26241e', C_GRID = 'rgba(255,255,255,0.06)', C_TXT = '#6c6a64', C_OK = '#5dcaa5', C_WARN = '#df927b', C_BAD = '#f09595';
 
           // deterministic PRNG so mock charts look identical across refreshes
           let _s = 42; const rng = () => { _s = (_s * 9301 + 49297) % 233280; return _s / 233280; };
@@ -933,10 +933,10 @@
 
       <script>
         (function () {
-          if (window.__jaynesSelfCorrectRendered) return;
-          window.__jaynesSelfCorrectRendered = true;
+          if (window.__qmodelSelfCorrectRendered) return;
+          window.__qmodelSelfCorrectRendered = true;
 
-          const C_LINE = '#e8c478', C_LINE2 = '#a8a69e', C_BG = '#26241e',
+          const C_LINE = '#df927b', C_LINE2 = '#a8a69e', C_BG = '#26241e',
                 C_GRID = 'rgba(255,255,255,0.06)', C_TXT = '#6c6a64',
                 C_OK = '#5dcaa5', C_BAD = '#f09595';
 
@@ -1004,9 +1004,9 @@
             for (let i = 0; i < N; i++) {
               const x = ML + i * cellW;
               const a = Math.pow(dev[i] / max, 0.7);
-              const r = Math.round(232 - 80 * (1 - a));
-              const g = Math.round(196 - 30 * (1 - a));
-              const b = Math.round(120 - 80 * (1 - a));
+              const r = Math.round(223 - 95 * (1 - a));
+              const g = Math.round(146 - 83 * (1 - a));
+              const b = Math.round(123 - 77 * (1 - a));
               cells += `<rect x="${x.toFixed(2)}" y="${top}" width="${cellW.toFixed(2)}" height="${(bot - top).toFixed(2)}" fill="rgb(${r},${g},${b})" opacity="${(0.15 + 0.85 * a).toFixed(2)}"/>`;
             }
             // legend axis
@@ -1112,9 +1112,9 @@
           <svg viewBox="0 0 720 200" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 200px;">
             <line x1="30" y1="100" x2="690" y2="100" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
             <g font-family="ui-monospace,monospace" text-anchor="middle">
-              <!-- 1763 — below — gold (publication) -->
-              <circle cx="30" cy="100" r="5" fill="#e8c478"/>
-              <text x="30" y="118" fill="#e8c478" font-size="11">1763</text>
+              <!-- 1763 — below — terracotta (publication) -->
+              <circle cx="30" cy="100" r="5" fill="#df927b"/>
+              <text x="30" y="118" fill="#df927b" font-size="11">1763</text>
               <text x="30" y="134" fill="#a8a69e" font-size="9.5">bayes published</text>
               <text x="30" y="146" fill="#6c6a64" font-size="9">(he died 1761)</text>
 
@@ -1131,14 +1131,14 @@
 
               <!-- 1957 — above — gray -->
               <circle cx="517" cy="100" r="5" fill="#a8a69e"/>
-              <text x="517" y="58" fill="#a8a69e" font-size="9.5">jaynes</text>
+              <text x="517" y="58" fill="#a8a69e" font-size="9.5">Jaynes</text>
               <text x="517" y="70" fill="#a8a69e" font-size="9.5">maxent</text>
               <text x="517" y="86" fill="#a8a69e" font-size="11">1957</text>
 
-              <!-- 2003 — below — gold (publication) -->
-              <circle cx="632" cy="100" r="5" fill="#e8c478"/>
-              <text x="632" y="118" fill="#e8c478" font-size="11">2003</text>
-              <text x="632" y="134" fill="#a8a69e" font-size="9.5">jaynes' book out</text>
+              <!-- 2003 — below — terracotta (publication) -->
+              <circle cx="632" cy="100" r="5" fill="#df927b"/>
+              <text x="632" y="118" fill="#df927b" font-size="11">2003</text>
+              <text x="632" y="134" fill="#a8a69e" font-size="9.5">Jaynes' book out</text>
               <text x="632" y="146" fill="#6c6a64" font-size="9">(he died 1998)</text>
 
               <!-- 2026 — above — green (now) -->
@@ -1204,7 +1204,7 @@
           <div class="qa-num">06</div>
           <div>
 <h3>What would a post-quantum signature establish?</h3>
-<p>Jaynes proposes studying ML-DSA for quote receipts. With an authenticated public key and the exact message bytes, a reader could verify the publisher&rsquo;s signature. Market accuracy and publication time each require independent evidence. <a href="https://csrc.nist.gov/pubs/fips/204/final">Read the ML-DSA standard (FIPS 204)</a>.</p>
+<p>QModel proposes studying ML-DSA for quote receipts. With an authenticated public key and the exact message bytes, a reader could verify the publisher&rsquo;s signature. Market accuracy and publication time each require independent evidence. <a href="https://csrc.nist.gov/pubs/fips/204/final">Read the ML-DSA standard (FIPS 204)</a>.</p>
 
             </div>
         </div>
@@ -1297,7 +1297,7 @@
       <div class="topbar">deployment</div>
 <h1>From a market observation to a signed quote</h1><p class="subtitle">The published application runs in the browser. The post-quantum receipt path below is a protocol design.</p><div class="prose">
 <h2>1. Identify the market</h2>
-<p>With a configured mint, Jaynes requests market and pool data from DexScreener and GeckoTerminal. The price model takes minute closes as observations. Until a usable series is available the charts show example data.</p>
+<p>With a configured mint, QModel requests market and pool data from DexScreener and GeckoTerminal. The price model takes minute closes as observations. Until a usable series is available the charts show example data.</p>
 <h2>2. Freeze the forecast</h2>
 <p>The proposed publisher would retain the input series and encode the chain, mint, pool, observation cutoff, sequence, model version and forecast in a versioned format. A reader needs the original series because a data provider can revise historical candles.</p>
 <h2>3. Authenticate the record</h2>
@@ -1318,11 +1318,11 @@
 
       <div class="card" style="padding: 1.5rem;">
         <div class="card-head">
-          <div class="card-title">programs/jaynes/src/lib.rs</div>
+          <div class="card-title">programs/qmodel/src/lib.rs</div>
 <div class="card-meta">reference excerpt &middot; selected routines</div>
         </div>
-<pre class="code"><span class="c">// programs/jaynes/src/lib.rs
-// jaynes &mdash; proposed Token-2022 transfer hook
+<pre class="code"><span class="c">// programs/qmodel/src/lib.rs
+// qmodel &mdash; proposed Token-2022 transfer hook
 // maintains a 256-bin discrete posterior over the token's true price
 // and updates it via the full bayesian rule on every swap. fixed-point i128.
 // on every entropy increase, appends a surprise record to an on-chain log.
@@ -1337,7 +1337,7 @@
     ExecuteInstruction, TransferHookInstruction,
 };
 
-declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span>);
+declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
 
 <span class="c">// &mdash;&mdash;&mdash; constants &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;</span>
 
@@ -1383,10 +1383,10 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
 
 <span class="c">// &mdash;&mdash;&mdash; execute: transfer hook entrypoint &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
 //
-// token-2022 invokes this on every transfer of the jaynes mint.
+// token-2022 invokes this on every transfer of the qmodel mint.
 // on a meteora dlmm swap the call path is:
 //
-//   user &rarr; dlmm::swap &rarr; token_2022::transfer &rarr; jaynes::execute
+//   user &rarr; dlmm::swap &rarr; token_2022::transfer &rarr; qmodel::execute
 //
 // the hook does not return a surcharge. it returns zero. all that happens
 // is a posterior update, fully visible to anyone who reads the pda.</span>
@@ -1414,7 +1414,7 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
 }
 
 #[program]
-<span class="k">pub mod</span> jaynes {
+<span class="k">pub mod</span> qmodel {
     <span class="k">use</span> super::*;
 
     <span class="k">pub fn</span> execute(ctx: Context&lt;Execute&gt;, amount: u64) -&gt; Result&lt;u64&gt; {
@@ -1465,7 +1465,7 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
         }
 
         msg!(
-            <span class="s">"jaynes: H={} &Delta;H={} MAP={} updates={}"</span>,
+            <span class="s">"qmodel: H={} &Delta;H={} MAP={} updates={}"</span>,
             new_h_fp, delta_h, new_map, post.updates,
         );
 
@@ -1605,7 +1605,7 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
 
   // overview hero charts
   (function () {
-    const C_LINE = '#e8c478', C_LINE2 = '#a8a69e', C_BG = '#26241e',
+    const C_LINE = '#df927b', C_LINE2 = '#a8a69e', C_BG = '#26241e',
           C_GRID = 'rgba(255,255,255,0.06)', C_TXT = '#a8a69e', C_OK = '#5dcaa5';
 
     // deterministic PRNG so mock charts look identical across refreshes
@@ -1757,7 +1757,7 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
 </script>
 
 <!-- ============================================================
-     JAYNES live data module
+     QMODEL live data module
      when CONFIG.ca is set, fetches real swap prices from dexscreener
      and runs client-side Bayesian inference to drive every chart.
      ============================================================ -->
@@ -1770,7 +1770,7 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
   };
 
   // expose for easy console inspection / external setting
-  window.JAYNES_CONFIG = CONFIG;
+  window.QMODEL_CONFIG = CONFIG;
 
   // ---- fetch live market data from dexscreener + geckoterminal ----
   async function loadMarket(ca) {
@@ -1941,14 +1941,14 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
 
   // ---- shared style constants ----
   const STYLE = {
-    C_LINE:  '#e8c478',
+    C_LINE:  '#df927b',
     C_LINE2: '#a8a69e',
     C_BG:    '#26241e',
     C_GRID:  'rgba(255,255,255,0.06)',
     C_TXT:   '#a8a69e',
     C_OK:    '#5dcaa5',
     C_BAD:   '#f09595',
-    C_WARN:  '#e8c478',
+    C_WARN:  '#df927b',
   };
 
   // ---- live render: hero MAP vs market ----
@@ -2104,7 +2104,7 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
     if (!banner) return;
     const short = ca.length > 12 ? `${ca.slice(0, 6)}…${ca.slice(-6)}` : ca;
     banner.innerHTML =
-      `<span class="ca-label">$JNS contract (Solana):</span>` +
+      `<span class="ca-label">$QMODEL contract (Solana):</span>` +
       `<code id="ca-code">${ca}</code>` +
       `<button type="button" onclick="navigator.clipboard.writeText('${ca}');var o=this.textContent;this.textContent='copied';setTimeout(()=>{this.textContent=o},1500);">copy</button>`;
   }
@@ -2369,9 +2369,9 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
       for (let i = 0; i < N; i++) {
         const x = ML + i * cellW;
         const a = Math.pow(dev[i] / max, 0.7);
-        const r = Math.round(232 - 80 * (1 - a));
-        const g = Math.round(196 - 30 * (1 - a));
-        const b = Math.round(120 - 80 * (1 - a));
+        const r = Math.round(223 - 95 * (1 - a));
+        const g = Math.round(146 - 83 * (1 - a));
+        const b = Math.round(123 - 77 * (1 - a));
         cells += `<rect x="${x.toFixed(2)}" y="${top}" width="${cellW.toFixed(2)}" height="${(bot - top).toFixed(2)}" fill="rgb(${r},${g},${b})" opacity="${(0.15 + 0.85 * a).toFixed(2)}"/>`;
       }
       const xL = `<text x="${ML}" y="${H - 18}" fill="${S.C_TXT}" font-family="ui-monospace,monospace" font-size="10">${inf.bins.lo.toExponential(2)}</text>`;
@@ -2530,12 +2530,12 @@ declare_id!(<span class="s">"JayneSLogicScienceProgRamAddRess111111111111"</span
       document.querySelectorAll("[data-chart-mode]").forEach(label => { label.textContent = "Market observations: minute closes"; });
       updateCABanner(CONFIG.ca, market);
     } catch (e) {
-      console.warn('Jaynes live mode failed:', e);
+      console.warn('QModel live mode failed:', e);
     }
   }
 
   // expose for manual trigger
-  window.JAYNES_GO_LIVE = goLive;
+  window.QMODEL_GO_LIVE = goLive;
 
   // boot
   if (document.readyState === 'loading') {
