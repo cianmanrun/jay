@@ -497,31 +497,33 @@
       </div>
 
       <div class="prose">
-        
-<h2>What did the model know at the time?</h2>
-<p>Suppose the model quotes a narrow range. A minute later the market trades well outside it. Recalculating the range with that new price tells us something useful about the market. It also gives us a different answer to the question a trader cared about a minute ago.</p>
-<p>QModel keeps those questions separate. Its Bayesian model assigns weight to 256 possible price levels and revises those weights with each observation. The post-quantum research concerns the earlier forecast: what would a reader need to establish exactly which estimate was published and who stood behind it?</p>
-<div class="callout"><span class="callout-label">The proposed quote receipt</span>A publisher would sign the market identifier, observation window, model version and forecast together. An independent archive would record when it first saw the receipt. Together these records let a reader check a forecast against prices that arrived later.</div>
+        <h2>What did the model say before the market moved?</h2>
+        <p>Imagine opening this dashboard at noon. The market is trading near a dollar. The model puts most of its weight close to that price. At 12:01 the market closes at $1.12. By the time someone shares a screenshot, the chart has been recalculated. Which estimate did the reader at noon actually see?</p>
+        <p>That minute is the reason for QModel. A useful price model should change its mind when new evidence arrives. A useful research record should let you recover the answer it gave before it changed its mind. The dashboard explores the first problem. Our post-quantum signature research starts with the second.</p>
 
         <h2>Why Bayes</h2>
+        <p>Thomas Bayes asked how an observation should change a judgment made under uncertainty. Richard Price brought his late friend's essay to the Royal Society in 1763. Much later, the physicist E. T. Jaynes took up a practical consequence of that question: two people can reasonably give different answers if they begin with different information. To understand an answer, you need to know what went into it.</p>
+        <p>A doctor ordering a second test offers a useful analogy. A surprising first result deserves attention. How much attention depends on the earlier evidence and how often that test produces the same result under other explanations. On this dashboard the observation is a minute close. Each candidate price level gets a weight, and an observation changes those weights according to how well each level explains it.</p>
 
-<p>One unusual close can pull the estimate away from the middle. Several closes at the new level carry more evidence. The dashboard makes that distinction visible in the width and location of the probability distribution.</p>
-<p>The model can be confidently wrong. That is precisely when an authenticated copy of the original forecast is worth keeping.</p>
+        <h2>Reading the model</h2>
+        <p>QModel divides the observed price range, with a margin at each end, into 256 bins. At the start of a calculation every bin has the same weight. As the model reads the closes in order, levels near a close receive more weight relative to distant levels. After every step, the weights are rescaled to sum to one.</p>
+        <pre class="code" style="font-family: var(--serif); font-size: 18px; padding: 1.5rem; text-align: center; background: var(--surface);">P(H | E) = P(E | H) &middot; P(H) / P(E)</pre>
+        <p>Here <em>H</em> is a candidate price level and <em>E</em> is the observed close. The peak of the resulting distribution is the estimate plotted against the market. The interval spans the middle 95% of the model's weight. A narrow interval tells you that the model favors a small set of levels. Whether subsequent market prices actually land inside it is a separate question you can investigate in Diagnostics.</p>
+        <p>The entropy chart gives another view of the same weights. It starts at eight bits because there are 256 equally weighted possibilities. The displayed value has a one-bit floor. A low reading can accompany a large pricing error: the model can concentrate on the wrong level. These bits describe price uncertainty; they do not measure cryptographic strength.</p>
 
-        <h2>What the math says</h2>
+        <h2>What a correction preserves</h2>
+        <p>Return to that $1.12 close. You might want to know how far the earlier peak was from $1.12, how the next estimate moved, or whether the original interval covered the new close. Those are three different questions. The first two take a pair of prices; the third needs the actual interval published at noon.</p>
+        <p>The browser reconstructs its chart using the loaded window of closes. Even the endpoints of its price grid depend on that window. Reopening a longer history tomorrow can give a different reconstruction of noon. This is why the proposed archive would save each forecast as issued, along with its inputs and model version.</p>
 
-        <p>The theorem is one line.</p>
+        <h2>Why a post-quantum receipt?</h2>
+        <p>A market forecast can lose its trading value in a minute and still matter years later. A researcher comparing forecasting methods may want to establish who issued the noon estimate long after the dashboard, its data provider or its original signing key has changed.</p>
+        <div class="callout"><span class="callout-label">Inside the proposed receipt</span>The publisher would sign a versioned record identifying the Solana mint and pool, the observation cutoff, the model version, the forecast interval and the sequence number. A reader would need the original bytes, the signature and evidence of which public key was authorized for that sequence.</div>
+        <p>QModel studies ML-DSA as a candidate for that signature. A valid signature would authenticate the record under the designated key. It would still take an independent archive or witnessed checkpoint to establish that the receipt existed before the $1.12 close. And a perfectly authentic receipt can record a perfectly bad call. That is exactly the result a forecast archive ought to preserve.</p>
 
-        <pre class="code" style="font-family: var(--serif); font-size: 18px; padding: 1.5rem; text-align: center; background: var(--surface);">P(H | E)  =  P(E | H) · P(H) / P(E)</pre>
-
-        <p>Read out: the probability of a hypothesis (H) <em>given</em> new evidence (E) equals the probability you'd see that evidence if the hypothesis were true, times your prior probability of the hypothesis, divided by the total probability of the evidence. In our context, the hypothesis is <em>"the fair price of this token is X"</em> and the evidence is <em>"someone just traded a swap at price Y in size Z"</em>. The protocol applies this rule to every active hypothesis after every swap, then rescales the probabilities so they add up to one.</p>
-
-        <p>The protocol begins life with the maximum possible uncertainty — <strong>8 bits</strong>. The simplest way to picture a bit is as a yes/no question: 8 bits of uncertainty means it would take 8 well-chosen yes/no questions to nail down the price. As trades come in, that uncertainty shrinks. <strong>Every bit the protocol learns roughly halves the range of plausible prices</strong>. Growth is measurable in these bits.</p>
-
-<p>Here bits measure uncertainty about price. The bit count on the chart says nothing about the strength of a cryptographic key.</p>
-        
-
-              </div>
+        <h2>What you can inspect today</h2>
+        <p>Current Status shows the distribution and its changing peak. Diagnostics follows the model's intervals and errors. Foundations explains the update rule, while Deployment and The Handoff describe what an independent reader would need to verify a signed history.</p>
+        <p>The dashboard labels its opening plots as illustrative. With a configured mint and a usable series of minute closes, the browser computes the market views from those observations. The signed-receipt format is a research proposal; the charts do not carry production post-quantum signatures.</p>
+      </div>
     </section>
 
     <!-- ========== mind (charts) ========== -->
