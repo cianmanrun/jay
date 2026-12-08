@@ -392,7 +392,7 @@
     @media (max-width: 820px) {
     .layout { grid-template-columns: 1fr; }
     .sidebar { position: static; max-height: none; border-right: none; border-bottom: 0.5px solid var(--border); padding: 1.25rem; }
-    .main { padding: 1.5rem 1.25rem 3rem; }
+    .main { min-width: 0; padding: 1.5rem 1.25rem 3rem; }
     .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .two-col { grid-template-columns: 1fr; }
     .three-col { grid-template-columns: 1fr; }
@@ -405,37 +405,38 @@
 
 <div class="ca-banner">
   <span class="ca-label">$QMODEL contract (Solana):</span>
-  <code id="ca-code">TBA</code>
+  <code id="ca-code" aria-live="polite">TBA</code>
+  <button id="copy-ca" type="button" hidden>Copy</button>
 </div>
 
 
 <div class="layout">
 
   <aside class="sidebar">
-    <a class="logo" data-nav="index"><img src="qmodel.jpg?v=8c75638e94" alt="" class="logo-img" />QModel</a>
+    <a class="logo" href="#index" data-nav="index"><img src="qmodel.jpg?v=8c75638e94" alt="" class="logo-img" />QModel</a>
     <div class="nav-section">
       <h4>Main</h4>
       <ul>
-        <li><a data-nav="index" class="active">Overview</a></li>
-        <li><a data-nav="mind">Current Status</a></li>
-        <li><a data-nav="theorem">Foundations</a></li>
-        <li><a data-nav="surprises">Corrections</a></li>
-        <li><a data-nav="selfcorrect">Diagnostics</a></li>
+        <li><a href="#index" data-nav="index" class="active">Overview</a></li>
+        <li><a href="#mind" data-nav="mind">Current Status</a></li>
+        <li><a href="#theorem" data-nav="theorem">Foundations</a></li>
+        <li><a href="#surprises" data-nav="surprises">Corrections</a></li>
+        <li><a href="#selfcorrect" data-nav="selfcorrect">Diagnostics</a></li>
       </ul>
     </div>
     <div class="nav-section">
       <h4>Archive</h4>
       <ul>
-        <li><a data-nav="deployment">Deployment</a></li>
-        <li><a data-nav="source">The Source</a></li>
-        <li><a data-nav="handoff">The Handoff</a></li>
+        <li><a href="#deployment" data-nav="deployment">Deployment</a></li>
+        <li><a href="#source" data-nav="source">The Source</a></li>
+        <li><a href="#handoff" data-nav="handoff">The Handoff</a></li>
       </ul>
     </div>
     <div class="wallet">
       <a href="https://x.com/qmodelnet" target="_blank" rel="noopener" class="social-link" aria-label="Twitter">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
-      <a data-nav="source" class="social-link" aria-label="Source code" style="margin-left: 10px; cursor: pointer;" title="Source code">
+      <a href="#source" data-nav="source" class="social-link" aria-label="Source code" style="margin-left: 10px; cursor: pointer;" title="Source code">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
       </a>
     </div>
@@ -478,7 +479,7 @@
         <div class="card">
           <div class="card-head">
             <div class="card-title">how much it has learned</div>
-            <div class="card-meta">8 → 0 bits</div>
+            <div class="card-meta">entropy in bits</div>
           </div>
           <div class="chart-wrap" style="height: 140px;">
             <svg viewBox="0 0 400 140" id="hero-entropy" preserveAspectRatio="none" style="height: 140px; width: 100%;"></svg>
@@ -555,7 +556,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">2 · entropy decay</div>
-              <div class="card-meta">8.00 → 7.83 bits</div>
+              <div class="card-meta">entropy over the window</div>
             </div>
             <div class="card-meta">H<sub>0</sub> = log<sub>2</sub>(256)</div>
           </div>
@@ -574,9 +575,9 @@
           <div class="card-head">
             <div>
               <div class="card-title">3 · MAP vs market</div>
-              <div class="card-meta">divergence: 1.4%</div>
+              <div class="card-meta">estimate vs. close</div>
             </div>
-            <div class="card-meta">last 256 slots</div>
+            <div class="card-meta">observation window</div>
           </div>
           <div class="chart-wrap">
             <svg viewBox="0 0 600 220" id="chart-map"></svg>
@@ -591,9 +592,9 @@
           <div class="card-head">
             <div>
               <div class="card-title">4 · confidence band</div>
-              <div class="card-meta">95% · ±18%</div>
+              <div class="card-meta">95% interval</div>
             </div>
-            <div class="card-meta">narrowing</div>
+            <div class="card-meta">model interval</div>
           </div>
           <div class="chart-wrap">
             <svg viewBox="0 0 600 220" id="chart-band"></svg>
@@ -610,7 +611,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">5 · information gain per trade</div>
-              <div class="card-meta">last 40 swaps</div>
+              <div class="card-meta">recent observations</div>
             </div>
             <div class="card-meta">KL · nats</div>
           </div>
@@ -627,7 +628,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">6 · knowledge gauge</div>
-              <div class="card-meta">2.1% · adolescent</div>
+              <div class="card-meta">concentration</div>
             </div>
             <div class="card-meta">(H<sub>0</sub> − H) / H<sub>0</sub></div>
           </div>
@@ -858,7 +859,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">1 · recovery curve</div>
-              <div class="card-meta">averaged · 23 surprises</div>
+              <div class="card-meta">recovery after surprises</div>
             </div>
             <div class="card-meta">ΔH · bits</div>
           </div>
@@ -1254,7 +1255,7 @@
 
         <div class="surprise-row" style="opacity: 0.6;">
           <div class="surprise-date">2026 &middot; ?</div>
-          <div class="surprise-body"><em>Awaiting.</em> The protocol's first correction. The first time a swap contradicts its belief. When it lands, the date column moves from 'year &middot; author' to second-precision US Eastern time.</div>
+          <div class="surprise-body"><em>Awaiting.</em> The protocol's first correction. The first time a swap contradicts its belief. When it lands, the date column moves from 'year &middot; author' to candle timestamps in UTC.</div>
           <div class="surprise-prior">&mdash;</div>
           <div class="surprise-post">&mdash;</div>
         </div>
@@ -1595,15 +1596,20 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
 
 <script>
   // page nav
-  document.querySelectorAll('[data-nav]').forEach(a => {
-    a.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = a.getAttribute('data-nav');
-      document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.getAttribute('data-page') === target));
-      document.querySelectorAll('[data-nav]').forEach(n => n.classList.toggle('active', n.getAttribute('data-nav') === target));
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    });
-  });
+  function selectPage() {
+    const pages = Array.from(document.querySelectorAll('[data-page]'));
+    const selected = pages.find(page => page.dataset.page === location.hash.slice(1)) || pages[0];
+    for (const page of pages) page.classList.toggle('active', page === selected);
+    for (const link of document.querySelectorAll('[data-nav]')) {
+      const active = link.dataset.nav === selected.dataset.page;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', selectPage);
+  selectPage();
 
   // overview hero charts
   (function () {
@@ -1763,10 +1769,11 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
      when CONFIG.ca is set, fetches real swap prices from dexscreener
      and runs client-side Bayesian inference to drive every chart.
      ============================================================ -->
+<script src="live-ca.js"></script>
 <script>
 (function () {
   const CONFIG = {
-    ca: '',   // previous CA was wrong; left empty until the real one is live (live module stays in mock mode)
+    ca: '',
     refreshSeconds: 30,
     binCount: 256,
   };
@@ -1780,7 +1787,9 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
       .then(r => r.json()).catch(() => null);
     if (!ds || !Array.isArray(ds.pairs) || !ds.pairs.length) return null;
 
-    const top = ds.pairs.slice().sort(
+    const pools = ds.pairs.filter(pair => pair.chainId === 'solana' && pair.baseToken?.address === ca);
+    if (!pools.length) return null;
+    const top = pools.sort(
       (a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0)
     )[0];
 
@@ -1789,8 +1798,8 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
       const gt = await fetch(
         `https://api.geckoterminal.com/api/v2/networks/solana/pools/${top.pairAddress}/ohlcv/minute?aggregate=1&limit=300`
       ).then(r => r.json());
-      const rows = (gt?.data?.attributes?.ohlcv_list || []).slice().reverse();
-      closes = rows.map(c => Number(c[4])).filter(x => x > 0);
+      const rows = (gt?.data?.attributes?.ohlcv_list || []).filter(c => Number.isFinite(Number(c[0])) && Number.isFinite(Number(c[4])) && Number(c[4]) > 0).sort((a,b) => a[0]-b[0]);
+      closes = rows.map(c => Number(c[4]));
       timestamps = rows.map(c => Number(c[0]) * 1000);
     } catch (e) {}
 
@@ -2101,15 +2110,19 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
   }
 
   // ---- update CA banner with real address + copy button ----
-  function updateCABanner(ca, market) {
-    const banner = document.querySelector('.ca-banner');
-    if (!banner) return;
-    const short = ca.length > 12 ? `${ca.slice(0, 6)}…${ca.slice(-6)}` : ca;
-    banner.innerHTML =
-      `<span class="ca-label">$QMODEL contract (Solana):</span>` +
-      `<code id="ca-code">${ca}</code>` +
-      `<button type="button" onclick="navigator.clipboard.writeText('${ca}');var o=this.textContent;this.textContent='copied';setTimeout(()=>{this.textContent=o},1500);">copy</button>`;
-  }
+  const copyButton = document.querySelector('#copy-ca');
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(CONFIG.ca);
+      copyButton.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector('#ca-code'));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      copyButton.textContent = 'Address selected';
+    }
+  });
 
   // ---- live render: Current Status (Mind) page — 6 charts ----
   function renderMindCharts(market, inf) {
@@ -2393,16 +2406,6 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
       const xAt = v => ML + v * (W - ML - MR);
       const yAt = v => MT + (1 - v) * (H - MT - MB);
       const diag = `<line x1="${xAt(0)}" y1="${yAt(0)}" x2="${xAt(1)}" y2="${yAt(1)}" stroke="${S.C_TXT}" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>`;
-      // empirical curve (approximation): we plot a single observation at (0.95, calibration)
-      // plus a small ramp to make it visually informative
-      const pts = [];
-      for (let i = 0; i <= 20; i++) {
-        const stated = i / 20;
-        const actual = stated <= 0.05 ? stated : stated * (inf.calibration / 0.95);
-        pts.push([stated, Math.max(0, Math.min(1, actual))]);
-      }
-      let line = '';
-      pts.forEach(([s,a]) => { line += `${xAt(s).toFixed(1)},${yAt(a).toFixed(1)} `; });
       const grid = [0, 0.25, 0.5, 0.75, 1].map(v =>
         `<line x1="${xAt(v)}" y1="${MT}" x2="${xAt(v)}" y2="${H - MB}" stroke="${S.C_GRID}" stroke-width="0.5"/>` +
         `<line x1="${ML}" y1="${yAt(v)}" x2="${W - MR}" y2="${yAt(v)}" stroke="${S.C_GRID}" stroke-width="0.5"/>` +
@@ -2410,7 +2413,7 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
         (v === 0 ? '' : `<text x="${ML - 6}" y="${yAt(v) + 3}" fill="${S.C_TXT}" font-family="ui-monospace,monospace" font-size="9" text-anchor="end">${v.toFixed(2)}</text>`)
       ).join('');
       const yLab = `<text transform="translate(10 ${(MT + H - MB) / 2}) rotate(-90)" fill="${S.C_TXT}" font-family="ui-monospace,monospace" font-size="10" text-anchor="middle">actual frequency</text>`;
-      svg.innerHTML = grid + diag + `<polyline points="${line.trim()}" fill="none" stroke="${S.C_LINE}" stroke-width="1.4"/>` + yLab;
+      svg.innerHTML = grid + diag + `<circle cx="${xAt(0.95)}" cy="${yAt(inf.calibration)}" r="4" fill="${S.C_LINE}"/>` + yLab;
     })();
 
     // chart 4: live forecast — current posterior + last actual marker
@@ -2447,7 +2450,7 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
   }
 
   // ---- live render: Surprises page — metrics + table ----
-  function renderSurprisesTable(inf) {
+  function renderSurprisesTable(inf, market) {
     const surprises = inf.surprises;
     const closes = inf.closes;
 
@@ -2455,6 +2458,10 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
     const page = document.querySelector('[data-page="surprises"]');
     if (!page) return;
     const mvals = page.querySelectorAll('.metric .metric-value');
+    const labels = ['observed corrections', 'largest entropy increase', 'mean gap'];
+    const units = ['in the loaded window', 'bits', 'between corrections'];
+    page.querySelectorAll('.metric-label').forEach((el,i) => el.textContent = labels[i]);
+    page.querySelectorAll('.metric-sub').forEach((el,i) => el.textContent = units[i]);
     if (mvals[0]) mvals[0].textContent = surprises.length;
     if (mvals[1]) {
       const largest = surprises.length ? Math.max(...surprises.map(s => s.deltaH)) : 0;
@@ -2467,7 +2474,7 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
         const gaps = [];
         for (let i = 1; i < surprises.length; i++) gaps.push(surprises[i].t - surprises[i-1].t);
         const avg = gaps.reduce((a,b)=>a+b,0) / gaps.length;
-        mvals[2].textContent = `${Math.round(avg)} swaps`;
+        mvals[2].textContent = `${Math.round(avg)} observations`;
       }
     }
 
@@ -2479,10 +2486,10 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
     const headerHTML = `
       <div class="card-head">
         <div class="card-title">correction history</div>
-        <div class="card-meta">seed: ["surprises", mint]</div>
+        <div class="card-meta">minute closes &middot; UTC</div>
       </div>
       <div class="surprise-row" style="border-top:0;color:var(--text-3);font-family:var(--mono);font-size:11px;letter-spacing:0.05em;text-transform:uppercase;padding-bottom:0.5rem;">
-        <div>timestamp</div>
+        <div>timestamp (UTC)</div>
         <div>what the protocol learned</div>
         <div style="text-align:right;">prior MAP</div>
         <div style="text-align:right;">posterior MAP</div>
@@ -2495,7 +2502,7 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
       // newest first
       const recent = surprises.slice().reverse().slice(0, 25);
       for (const s of recent) {
-        const ts = inf.closes.length > s.t ? new Date(Date.now() - (closes.length - 1 - s.t) * 60_000) : new Date();
+        const ts = new Date(market.timestamps[s.t]);
         const tstr = ts.toISOString().slice(0, 19).replace('T', ' ');
         const priorStr = s.priorMapPrice.toExponential(3);
         const postStr = s.posteriorMapPrice.toExponential(3);
@@ -2503,7 +2510,7 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
         const deltaStr = s.deltaH.toFixed(3);
         rowsHTML += `<div class="surprise-row">
           <div class="surprise-date">${tstr}</div>
-          <div class="surprise-body">a swap at ${tradeStr} contradicted the prior. posterior MAP moved from ${priorStr} to ${postStr}. entropy +${deltaStr} bits.</div>
+          <div class="surprise-body">a minute close at ${tradeStr} contradicted the prior. posterior MAP moved from ${priorStr} to ${postStr}. entropy +${deltaStr} bits.</div>
           <div class="surprise-prior">${priorStr}</div>
           <div class="surprise-post">${postStr}</div>
         </div>`;
@@ -2514,10 +2521,15 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
   }
 
   // ---- orchestrator: fetch + infer + render ----
+  const chartParts = document.querySelectorAll('.page svg[id], .metric-value, .metric-sub, .metric-label, .card-meta, #corrections-card');
+  const examples = Array.from(chartParts, el => [el, el.innerHTML]);
+  let requestId = 0;
   async function goLive() {
     if (!CONFIG.ca) return;            // no CA yet → mocks stay
     try {
+      const id = ++requestId;
       const market = await loadMarket(CONFIG.ca);
+      if (id !== requestId) return;
       if (!market || market.closes.length < 5) return;  // not enough data yet
       const inf = bayesianInference(market.closes);
       if (!inf) return;
@@ -2528,9 +2540,9 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
       renderHeroGauge(inf);
       renderMindCharts(market, inf);
       renderDiagnosticsCharts(market, inf);
-      renderSurprisesTable(inf);
+      renderSurprisesTable(inf, market);
       document.querySelectorAll("[data-chart-mode]").forEach(label => { label.textContent = "Market observations: minute closes"; });
-      updateCABanner(CONFIG.ca, market);
+
     } catch (e) {
       console.warn('QModel live mode failed:', e);
     }
@@ -2539,12 +2551,17 @@ declare_id!(<span class="s">"PROGRAM_ID_PLACEHOLDER"</span>);
   // expose for manual trigger
   window.QMODEL_GO_LIVE = goLive;
 
-  // boot
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', goLive);
-  } else {
-    goLive();
-  }
+  window.qmodelMint.subscribe(value => {
+    const address = value || '';
+    if (address === CONFIG.ca) return;
+    requestId++;
+    CONFIG.ca = address;
+    document.querySelector('#ca-code').textContent = address || 'TBA';
+    copyButton.hidden = !address;
+    copyButton.textContent = 'Copy';
+    for (const [element, html] of examples) element.innerHTML = html;
+    if (address) goLive();
+  });
   setInterval(goLive, CONFIG.refreshSeconds * 1000);
 })();
 </script>
